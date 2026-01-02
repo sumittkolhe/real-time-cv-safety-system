@@ -1,0 +1,76 @@
+# Model Configuration
+model:
+  # Detection confidence threshold (0.0 - 1.0)
+  confidence_threshold: 0.5
+  
+  # Non-maximum suppression threshold
+  nms_threshold: 0.45
+  
+  # Model variant: 'n' (nano), 's' (small), 'm' (medium), 'l' (large)
+  yolo_variant: 'n'
+  
+  # Use GPU if available
+  use_gpu: true
+
+# Video Settings
+video:
+  # Frame width for processing (lower = faster)
+  frame_width: 640
+  
+  # Frame height for processing
+  frame_height: 480
+  
+  # Skip frames for performance (process every nth frame)
+  frame_skip: 1
+  
+  # Buffer size for video stream
+  buffer_size: 10
+
+# Detection Modules
+detectors:
+  # Enable/disable specific detectors
+  ppe:
+    enabled: true
+    # Classes to detect: hardhat, vest, goggles, gloves
+    detect_classes: ['person', 'hardhat', 'vest']
+    
+  fire:
+    enabled: true
+    # Color-based detection augmentation
+    use_color_detection: true
+    
+  fall:
+    enabled: true
+    # Pose confidence threshold
+    pose_threshold: 0.5
+    # Fall detection sensitivity (vertical displacement ratio)
+    fall_sensitivity: 0.4
+
+# Alert Settings
+alerts:
+  # Enable audio alerts
+  audio_enabled: false
+  
+  # Log alerts to file
+  log_to_file: true
+  log_path: 'logs/alerts.log'
+  
+  # Cooldown between same-type alerts (seconds)
+  cooldown_seconds: 5
+
+# Display Settings
+display:
+  # Show FPS counter
+  show_fps: true
+  
+  # Show detection boxes
+  show_boxes: true
+  
+  # Show pose skeleton (for fall detection)
+  show_skeleton: true
+  
+  # Box colors (BGR format)
+  colors:
+    safe: [0, 255, 0]      # Green
+    warning: [0, 165, 255]  # Orange
+    danger: [0, 0, 255]     # Red

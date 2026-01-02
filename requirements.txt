@@ -1,0 +1,25 @@
+# Core dependencies
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0
+
+# Pose estimation
+mediapipe>=0.10.0
+
+# Configuration
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Utilities
+Pillow>=10.0.0
+tqdm>=4.65.0
+
+# Testing
+pytest>=7.4.0
+
+# Optional: GPU support (install separately)
+# torch with CUDA: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
